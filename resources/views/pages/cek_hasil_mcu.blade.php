@@ -104,7 +104,7 @@
                         </div>
                         <div class="col-12 col-sm-6 mb-4" id="mcu_tanggal_mcu">
                             <p class="label-text mb-1">Tanggal MCU:</p>
-                            <p class="text-dark mb-0"></p>
+                            <p class="fw-bold text-dark mb-0"></p>
                         </div>
                         <div class="col-12 col-sm-6 mb-4" id="mcu_status_mcu">
                             <p class="label-text mb-1">Status Hasil MCU:</p>
@@ -186,8 +186,8 @@
                         $('#mcu_id_mcu p.fw-bold').text(response.id_mcu ?? '-');
                         $('#mcu_nama_pasien p.fw-bold').text(response.nama_pasien ?? '-');
                         $('#mcu_nama_pasien small').text(response.nama_pasien ?? '-');
-                        $('#mcu_tempat_tanggal_lahir p.fw-bold').text(`${response.tempat_lahir ?? '-'}, ${response.tanggal_lahir ?? '-'}`);
-                        $('#mcu_tempat_tanggal_lahir p.fst-italic').text(new Date(response.tanggal_lahir).toLocaleDateString('id-ID', { year: 'numeric', month: 'long', day: 'numeric' }) ?? '-');
+                        $('#mcu_tempat_tanggal_lahir p.fw-bold').text(`${response.tempat_lahir ?? '-'}, ${new Date(response.tanggal_lahir).toLocaleDateString('id-ID', { day: 'numeric',  month: 'long', year: 'numeric'  }) ?? '-'}`);
+                        $('#mcu_tempat_tanggal_lahir p.fst-italic').text(`${response.tempat_lahir ?? '-'}, ${new Date(response.tanggal_lahir).toLocaleDateString('id-ID', { month: 'long', day: 'numeric', year: 'numeric'  }) ?? '-'}`);
                         $('#mcu_nik p.fw-bold').text(response.nik ?? '-');
                         $('#mcu_jenis_kelamin p.fw-bold').text(response.jenis_kelamin ?? '-');
                         $('#mcu_jenis_kelamin p.fst-italic').text(response.jenis_kelamin === 'L' || response.jenis_kelamin.toLowerCase() === 'laki-laki' ? 'Male' : 'Female');
@@ -200,18 +200,18 @@
 
                         // Update status_mcu dengan kelas bg-label dinamis
                         var $statusElem = $('#mcu_status_mcu p.status-fit');
-                        var status = response.status_mcu ?? '-';
+                        var status = response.status_mcu.toUpperCase() ?? '-';
 
                         $statusElem.text(status);
                         $statusElem.removeClass('bg-label-success bg-label-warning bg-label-primary bg-label-danger'); // reset kelas bg-label
 
-                        if (status === 'Fit') {
+                        if (status === 'FIT') {
                             $statusElem.addClass('bg-label-success');
-                        } else if (status === 'Fit With Note') {
+                        } else if (status === 'FIT WITH NOTE') {
                             $statusElem.addClass('bg-label-warning');
-                        } else if (status === 'Pending') {
+                        } else if (status === 'PENDING') {
                             $statusElem.addClass('bg-label-primary');
-                        } else if (status === 'Unfit') {
+                        } else if (status === 'UNFIT') {
                             $statusElem.addClass('bg-label-danger'); // default jika tidak ada status yang cocok
                         }
 
